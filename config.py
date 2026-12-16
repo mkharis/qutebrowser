@@ -44,13 +44,15 @@ c.url.searchengines = {
 # ==============================================================================
 # Keybindings
 # ==============================================================================
-# Play current page video in mpv (up to 1080p, with safe hardware decoding)
-config.bind(
-    ",m",
-    'spawn mpv --hwdec=auto-safe --ytdl-format="bestvideo[height<=1080]+bestaudio/best" {url}',
+# Shared mpv command: up to 1080p, safe hardware decoding, and ID/EN subtitles
+MPV_CMD = (
+    "mpv --hwdec=auto-safe "
+    '--ytdl-format="bestvideo[height<=1080]+bestaudio/best" '
+    "--slang=id,en "
+    """--ytdl-raw-options='write-subs=,write-auto-subs=,sub-langs="id,en.*"'"""
 )
-# Hint a link and play its video in mpv (up to 1080p, with safe hardware decoding)
-config.bind(
-    ",M",
-    'hint links spawn mpv --hwdec=auto-safe --ytdl-format="bestvideo[height<=1080]+bestaudio/best" {hint-url}',
-)
+
+# Play current page video in mpv
+config.bind(",m", f"spawn {MPV_CMD} {{url}}")
+# Hint a link and play its video in mpv
+config.bind(",M", f"hint links spawn {MPV_CMD} {{hint-url}}")

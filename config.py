@@ -54,7 +54,3 @@ config.bind(
     ",M",
     'hint links spawn mpv --hwdec=auto-safe --ytdl-format="bestvideo[height<=1080]+bestaudio/best" {hint-url}',
 )
-# Play audio only from the current page in mpv
-config.bind(",a", "spawn mpv --no-video {url}")
-# Hint a link and play its audio only in mpv
-config.bind(",A", "hint links spawn mpv --no-video {hint-url}")

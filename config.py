@@ -20,9 +20,8 @@ c.session.lazy_restore = True
 # Apply Catppuccin Mocha theme (True = use the same background for even/odd completion rows)
 catppuccin.setup(c, "mocha", True)
 
-# Prefer dark color scheme on websites that support it, and force dark mode as fallback
+# Prefer dark color scheme on websites that support it
 c.colors.webpage.preferred_color_scheme = "dark"
-c.colors.webpage.darkmode.enabled = True
 
 # UI font family fallback chain
 c.fonts.default_family = ["JetBrainsMono Nerd Font", "JetBrains Mono", "monospace"]
